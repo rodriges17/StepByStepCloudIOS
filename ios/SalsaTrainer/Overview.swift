@@ -18,6 +18,8 @@ struct OverviewScreen: View {
     @ObservedObject var store: FigureStore
     @Environment(\.scenePhase) private var scenePhase
     @State private var query = ""
+    @State private var searchExpanded = false
+    @FocusState private var searchFocused: Bool
     @State private var status: LearningStatus?
     @State private var tag: String?
     @State private var sorting = FigureSort.newest
@@ -44,20 +46,59 @@ struct OverviewScreen: View {
                     Text("Step by Step").font(.title.bold())
                 }
                 Spacer()
-                Menu("Tags") {
-                    Button("Alle Tags") { tag = nil }
-                    ForEach(Array(Set(store.figures.flatMap(\.tags))).sorted(), id: \.self) { value in Button(value) { tag = value } }
-                }.foregroundStyle(Palette.peach)
             }
             Text("Meine Figuren").font(.title.bold())
             Text("Deine Schritte. Dein Tempo.").font(.subheadline).foregroundStyle(.secondary)
-            TextField("Figur suchen", text: $query).padding().overlay(RoundedRectangle(cornerRadius: 6).stroke(.gray))
-                .accessibilityIdentifier("searchFigures")
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack {
-                    filterButton("Alle Lernstände", selected: status == nil) { status = nil }
-                    ForEach(LearningStatus.allCases) { value in filterButton(value.rawValue, selected: status == value) { status = value } }
+            HStack(spacing: 8) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack {
+                        filterButton("Alle Lernstände", selected: status == nil) { status = nil }
+                        ForEach(LearningStatus.allCases) { value in
+                            filterButton(value.rawValue, selected: status == value) { status = value }
+                        }
+                    }
                 }
+                Button {
+                    if searchExpanded {
+                        searchFocused = true
+                    } else {
+                        searchExpanded = true
+                    }
+                } label: {
+                    Image(systemName: "magnifyingglass").frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .foregroundStyle(Palette.lavender)
+                .accessibilityLabel("Suche öffnen")
+                Menu {
+                    Button("Alle Tags") { tag = nil }
+                    ForEach(Array(Set(store.figures.flatMap(\.tags))).sorted(), id: \.self) { value in
+                        Button(value) { tag = value }
+                    }
+                } label: {
+                    Image(systemName: "tag").frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .foregroundStyle(Palette.lavender)
+                .accessibilityLabel("Tags")
+            }
+            if searchExpanded {
+                HStack(spacing: 0) {
+                    TextField("Figur suchen", text: $query)
+                        .padding(.leading, 12)
+                        .submitLabel(.search)
+                        .focused($searchFocused)
+                        .accessibilityIdentifier("searchFigures")
+                        .task { searchFocused = true }
+                    Button {
+                        searchFocused = false
+                        query = ""
+                        searchExpanded = false
+                    } label: {
+                        Image(systemName: "xmark").frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .foregroundStyle(Palette.lavender)
+                    .accessibilityLabel("Suche schliessen")
+                }
+                .overlay(RoundedRectangle(cornerRadius: 6).stroke(.gray).allowsHitTesting(false))
             }
             if let tag { Button("\(tag) ×") { self.tag = nil }.buttonStyle(.bordered) }
             HStack {

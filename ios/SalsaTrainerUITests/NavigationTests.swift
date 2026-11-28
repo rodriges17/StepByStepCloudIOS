@@ -1,6 +1,27 @@
 import XCTest
 
 final class NavigationTests: XCTestCase {
+    func testFigureSearchOpensKeyboardAndClearsOnClose() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--with-videos"]
+        app.launch()
+
+        let card = app.buttons["figure-Ocho"]
+        XCTAssertTrue(card.waitForExistence(timeout: 30))
+        let search = app.textFields["searchFigures"]
+        XCTAssertFalse(search.exists)
+        app.buttons["Suche öffnen"].tap()
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+
+        search.typeText("Kein Treffer")
+        XCTAssertFalse(card.exists)
+        app.buttons["Suche schliessen"].tap()
+        XCTAssertFalse(search.exists)
+        XCTAssertTrue(card.exists)
+    }
+
+
     func testOverviewEditorAndDiscard() {
         let app = XCUIApplication(); app.launchArguments = ["--ui-testing"]; app.launch()
         XCTAssertTrue(app.staticTexts["Meine Figuren"].waitForExistence(timeout: 15))
