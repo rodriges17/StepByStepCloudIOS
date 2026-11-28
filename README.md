@@ -2,6 +2,10 @@
 
 **Deine Schritte. Dein Tempo.** Speichere Tanzfiguren und eigene Videos auf deinem iPhone und übe offline. Die native Swift-App setzt iOS 17 oder neuer voraus.
 
+## Step by Step auf dem iPhone nutzen
+
+Für die native App gibt es in diesem Repository einen vorbereiteten TestFlight-Workflow. Ein öffentlicher iPhone-Download ist hier nicht verfügbar. Du kannst Step by Step über Safari auf dem Home-Bildschirm installieren. [Installationsanleitung für die Web-App](https://rodriges17.github.io/StepByStepCloudPWA/anleitungen/installation.html)
+
 ## App und Funktionen
 
 - Speichere mehrere Videos pro Figur sowie Beschreibung, Tags und Lernstand. Suche, Filter und Sortierung helfen dir, Figuren wiederzufinden.

@@ -1,6 +1,6 @@
 # Step by Step: iOS vorbereiten und später verteilen
 
-Stand: 22. Oktober 2026. Repository: https://github.com/rodriges17/StepByStepCloudIOS
+Repository: https://github.com/rodriges17/StepByStepCloudIOS
 
 ## Was bereits ohne Apple-Konto funktioniert
 
@@ -23,35 +23,7 @@ Artefakte werden sieben Tage gespeichert. Simulator-App und unsigniertes Archiv
 sind **nicht auf einem iPhone installierbar**. Der tatsächlich grüne Actions-Lauf
 ist der Nachweis für den jeweiligen Build, nicht allein das Vorhandensein der YAML-Datei.
 
-## Cloud-Build-Anbieter und Kosten
-
-USD-Listenpreise, geprüft am 22.10.2026; lokale Steuern/Preise können abweichen.
-
-| Anbieter | Einstieg | Bezahlte Nutzung | Einschätzung für dieses Repo |
-| --- | --- | --- | --- |
-| GitHub Actions | Standard-Runner für öffentliche Repos kostenlos | Private Repos: Plan-Kontingent, danach Standard-macOS 0,062 USD/Minute; größere Runner separat | Empfehlung: Repo ist öffentlich, bestehender Workflow, kein weiterer Anbieter nötig |
-| Codemagic | Einzelpersonen: 500 macOS-M2-Minuten/Monat kostenlos | M2 0,095 USD/Minute, M4 0,114 USD/Minute; Team-Pay-as-you-go hat eigene Tarifbedingungen | Gute Alternative mit mobiler Signierungsverwaltung |
-| Xcode Cloud | 25 Rechenstunden/Monat in der Apple-Developer-Mitgliedschaft enthalten | 100 Stunden 49,99 USD/Monat, 250 Stunden 99,99 USD/Monat | Apple-Integration; Ersteinrichtung setzt Xcode und Mitgliedschaft voraus |
-| Bitrise | Hobby kostenlos, kleines Build-Kontingent | Starter ab 99 USD/Monat oder 89 USD/Monat bei jährlicher Abrechnung | Für unseren Einstieg kostenpflichtig nicht erforderlich |
-
-Beispiel für zusätzlich berechnete 200 macOS-Minuten: GitHub 12,40 USD, Codemagic
-M2 19 USD. Das sind Rechenbeispiele; bei diesem öffentlichen Repo bzw. innerhalb
-des Codemagic-Einzelpersonen-Kontingents fällt dieser Minutenpreis nicht an.
-
-Die Apple-Developer-Mitgliedschaft (99 USD/Jahr bzw. lokaler Preis) kommt für
-TestFlight/App Store unabhängig vom Build-Anbieter hinzu. Ein Cloud-Build ersetzt
-keine Apple-Signierung. Es wurde kein kostenpflichtiger Dienst gebucht.
-
-Quellen:
-- https://docs.github.com/en/billing/concepts/product-billing/github-actions
-- https://docs.github.com/en/billing/reference/actions-runner-pricing
-- https://codemagic.io/pricing/
-- https://developer.apple.com/xcode-cloud/
-- https://developer.apple.com/xcode-cloud/get-started/
-- https://bitrise.io/pricing
-- https://developer.apple.com/programs/whats-included/
-
-## Was Patrick später bereitstellen muss
+## Voraussetzungen für TestFlight
 
 1. Apple Account mit Zwei-Faktor-Authentifizierung und Apple Developer Program.
    Registrierung und Vertragsannahmen erledigt der Kontoinhaber selbst.
@@ -108,8 +80,7 @@ Bei fehlender Konfiguration bricht der Workflow ab, ohne Ersatzidentität anzule
    wie eine Android-APK direkt installieren. TestFlight-Builds gelten höchstens 90 Tage.
 
 Der signierte Gerätebuild/Export und Upload sind bis zur Einrichtung echter
-Apple-Zugangsdaten **vorbereitet, aber nicht end-to-end verifiziert**. Weder Apple-Konto,
-Bundle-IDs noch Signierungsprofile sind bislang für dieses Projekt eingerichtet.
+Apple-Zugangsdaten **vorbereitet, aber nicht end-to-end verifiziert**. Für den bestätigten Verteilstatus sind ein erfolgreicher Upload und die Freigabe in App Store Connect massgeblich.
 
 ## Vor einem echten TestFlight-Release noch prüfen
 
@@ -117,7 +88,7 @@ Bundle-IDs noch Signierungsprofile sind bislang für dieses Projekt eingerichtet
 - Große Videos, Speicherplatzfehler, Hintergrund/Neustart und Bibliotheksdaten beim Update.
 - Wiedergabegeschwindigkeiten, A–B, Fit/Crop und manuelle Ausrichtung auf echtem iPhone.
 - App-Group-Signierung auf Gerät, Datenschutzangaben und App-Store-Metadaten.
-- Funktionsabgleich mit SalsaAppCloud: Die bestehende Swift-App hat noch keine
+- Die native Swift-App speichert lokal. Für Cloud-Bibliotheken auf dem iPhone steht die [Cloud-Web-App](https://rodriges17.github.io/StepByStepCloudPWA/) zur Verfügung.
   Cloud-Bibliothek, kein gemeinsames ZIP-/Backup-Format und keine direkt angebundene
   Geräteordner-Bibliothek. Auch das UI ist bisher nur in Name, Farben und Logo angeglichen.
   Diese Punkte benötigen eigene Implementierung und Gerätetests; der Simulator-Build
