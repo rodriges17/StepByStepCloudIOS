@@ -1,6 +1,6 @@
 # Step by Step: iOS vorbereiten und später verteilen
 
-Stand: 22. Oktober 2026. Repository: https://github.com/rodriges17/SalsaAppIOS
+Stand: 22. Oktober 2026. Repository: https://github.com/rodriges17/StepByStepCloudIOS
 
 ## Was bereits ohne Apple-Konto funktioniert
 
