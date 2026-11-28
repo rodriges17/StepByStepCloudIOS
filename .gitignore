@@ -17,7 +17,3 @@ AuthKey_*.p8
 __pycache__/
 build/
 StepByStep-simulator.app.zip
-node_modules/
-playwright-report/
-test-results/
-web-tests/fixtures/
